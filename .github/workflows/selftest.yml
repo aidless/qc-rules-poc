@@ -14,7 +14,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: 引擎自检（14 条断言，含注入反证）
-        run: python3 qc_rules.py --selftest
+        run: |
+          python3 qc_rules.py --selftest | tee /tmp/selftest.txt
+          grep -q 'selftest: all passed (14 checks)' /tmp/selftest.txt
       - name: 对账自检（SQL 与 Python 逐条一致，含坏阈值反证）
         run: python3 sql/qc_sql.py --selftest
       - name: 实际判定（朴素 vs 权威的差距必须出现）
