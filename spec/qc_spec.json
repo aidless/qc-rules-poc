@@ -1,0 +1,37 @@
+{
+  "spec_version": "1.0",
+  "domain": "焊接质量判定（合成数据，非任何真实企业规范）",
+  "notes": "每条规则都带 quote（规范原文）与 inject/control（注入反证与对照），引擎不会 eval 任何字符串，只解释 field/op/threshold。",
+  "rules": [
+    {
+      "id": "QC-01",
+      "quote": "焊缝气孔直径不得超过 2mm，超过即判不合格。",
+      "field": "porosity_mm",
+      "op": ">",
+      "threshold": 2.0,
+      "verdict": "不合格",
+      "inject": {"porosity_mm": 2.4},
+      "control": {"porosity_mm": 2.0}
+    },
+    {
+      "id": "QC-02",
+      "quote": "焊缝实际长度不得低于图纸标注长度的 95%，低于即判不合格。",
+      "field": "weld_len_mm",
+      "op": "<",
+      "threshold_ref": {"field": "weld_spec_len_mm", "ratio": 0.95},
+      "verdict": "不合格",
+      "inject": {"weld_len_mm": 100.0, "weld_spec_len_mm": 120.0},
+      "control": {"weld_len_mm": 114.0, "weld_spec_len_mm": 120.0}
+    },
+    {
+      "id": "QC-03",
+      "quote": "同一部位返修达到 2 次及以上的，须升级评审，不得直接放行。",
+      "field": "rework_count",
+      "op": ">=",
+      "threshold": 2,
+      "verdict": "需升级评审",
+      "inject": {"rework_count": 2},
+      "control": {"rework_count": 1}
+    }
+  ]
+}

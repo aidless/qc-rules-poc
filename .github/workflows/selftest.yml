@@ -1,0 +1,52 @@
+name: selftest
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 引擎自检（14 条断言，含注入反证）
+        run: python3 qc_rules.py --selftest
+      - name: 对账自检（SQL 与 Python 逐条一致，含坏阈值反证）
+        run: python3 sql/qc_sql.py --selftest
+      - name: 实际判定（朴素 vs 权威的差距必须出现）
+        run: |
+          python3 qc_rules.py --check | tee /tmp/check.txt
+          grep -q '朴素判定合格 11/12 = 91.7%' /tmp/check.txt
+          grep -q '权威判定合格 5/12 = 41.7%' /tmp/check.txt
+      - name: 反证：坏 op 必须 exit 2
+        run: |
+          python3 -c "
+          import json
+          s=json.load(open('spec/qc_spec.json',encoding='utf-8'))
+          s['rules'][0]['op']='~~'
+          json.dump(s,open('/tmp/bad.json','w'),ensure_ascii=False)
+          "
+          if python3 qc_rules.py --check --spec /tmp/bad.json; then
+            echo '门被绕过：坏 op 竟然通过了'; exit 1
+          fi
+          python3 qc_rules.py --check --spec /tmp/bad.json 2>&1 | grep -q '不在支持范围'
+      - name: 反证：放宽阈值必须 exit 1
+        run: |
+          python3 -c "
+          import json
+          s=json.load(open('spec/qc_spec.json',encoding='utf-8'))
+          for r in s['rules']:
+              if r.get('op')=='>=': r['threshold']=99
+          json.dump(s,open('/tmp/loose.json','w'),ensure_ascii=False)
+          "
+          if python3 qc_rules.py --selftest --spec /tmp/loose.json; then
+            echo '门被绕过：阈值放到 99 仍全绿'; exit 1
+          fi
+      - name: HTML 与单条回放
+        run: |
+          python3 qc_rules.py --html /tmp/report.html
+          python3 qc_rules.py --replay P-1009 | grep -q 'QC-03'

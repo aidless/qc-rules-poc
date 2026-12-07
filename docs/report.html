@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>质检判定报告 · 焊接质量判定（合成数据，非任何真实企业规范）</title>
+<style>
+  body{font-family:"Noto Serif CJK SC","Source Han Serif SC",serif;max-width:920px;margin:36px auto;padding:0 24px;color:#111;line-height:1.65}
+  h1{font-size:22px;margin:0 0 6px} .sub{color:#666;font-size:13px;margin-bottom:22px}
+  .cards{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+  .card{flex:1 1 160px;border:1px solid #ddd;border-radius:8px;padding:12px 14px}
+  .card b{display:block;font-size:26px;margin-top:4px}
+  .bad{color:#b00020} .ok{color:#0b6b2f}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 22px}
+  th,td{border-bottom:1px solid #eee;padding:6px 8px;text-align:left}
+  th{background:#fafafa}
+  code{background:#f3f3f3;padding:1px 5px;border-radius:3px;font-size:12px}
+</style></head><body>
+<h1>质检判定报告</h1>
+<div class="sub">焊接质量判定（合成数据，非任何真实企业规范）（v1.0） · 规则 3 条 · 记录 12 条 · 输入指纹 <code>spec=707f22c42785b8f4 data=cf435abcc997e706</code></div>
+<div class="cards">
+  <div class="card">朴素判定合格率（检测员签字即放行）<b class="bad">91.7%</b>11/12</div>
+  <div class="card">权威判定合格率（跑全部规则）<b>41.7%</b>5/12</div>
+  <div class="card">漏判（签了字但规则判红）<b class="bad">7</b>条</div>
+  <div class="card">错杀（签了不合格但规则全过）<b>1</b>条</div>
+</div>
+<table><thead><tr><th>记录</th><th>朴素</th><th>权威</th><th>命中规则</th></tr></thead><tbody>
+<tr><td>P-1001</td><td>合格</td><td>合格</td><td>—</td></tr>
+<tr><td>P-1002</td><td class="bad">合格</td><td>不合格</td><td>QC-01（不合格）</td></tr>
+<tr><td>P-1003</td><td class="bad">合格</td><td>不合格</td><td>QC-02（不合格）</td></tr>
+<tr><td>P-1004</td><td class="bad">合格</td><td>需升级评审</td><td>QC-03（需升级评审）</td></tr>
+<tr><td>P-1005</td><td>合格</td><td>合格</td><td>—</td></tr>
+<tr><td>P-1006</td><td>合格</td><td>合格</td><td>—</td></tr>
+<tr><td>P-1007</td><td>合格</td><td>合格</td><td>—</td></tr>
+<tr><td>P-1008</td><td class="bad">合格</td><td>不合格</td><td>QC-01（不合格）、QC-02（不合格）</td></tr>
+<tr><td>P-1009</td><td class="bad">合格</td><td>需升级评审</td><td>QC-03（需升级评审）</td></tr>
+<tr><td>P-1010</td><td class="bad">不合格</td><td>合格</td><td>—</td></tr>
+<tr><td>P-1011</td><td class="bad">合格</td><td>不合格</td><td>QC-01（不合格）</td></tr>
+<tr><td>P-1012</td><td class="bad">合格</td><td>不合格</td><td>QC-02（不合格）</td></tr>
+</tbody></table>
+<h2 style="font-size:16px">规则出处（每条规则可追溯到规范原文）</h2>
+<ul style="font-size:13px;line-height:1.9"><li><b>QC-01</b>：焊缝气孔直径不得超过 2mm，超过即判不合格。</li><li><b>QC-02</b>：焊缝实际长度不得低于图纸标注长度的 95%，低于即判不合格。</li><li><b>QC-03</b>：同一部位返修达到 2 次及以上的，须升级评审，不得直接放行。</li></ul>
+<div class="sub">本页由 <code>python3 qc_rules.py --html</code> 生成，数据与规则为合成样本，非任何真实企业规范。</div>
+</body></html>
